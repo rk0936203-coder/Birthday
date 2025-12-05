@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, My Love</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --text: #1f1f1f;
+      --muted: #6f6a63;
+      --accent: #b38b63;
+      --card: #fcf9f5;
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #fdf8f1, #f3ece3);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .wrapper {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(252, 249, 245, 0.96);
+      border-radius: 32px;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.06),
+        0 0 0 1px rgba(255, 255, 255, 0.8);
+      padding: 28px 22px;
+      backdrop-filter: blur(12px);
+    }
+
+    @media (min-width: 720px) {
+      .wrapper {
+        padding: 36px 40px;
+      }
+    }
+
+    .top-chip {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(179, 139, 99, 0.18);
+      background: rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero {
+      display: grid;
+      gap: 26px;
+    }
+
+    @media (min-width: 780px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 32px;
+      }
+    }
+
+    .hero-text h1 {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: clamp(30px, 4vw, 40px);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-text h1 span {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    .divider {
+      margin: 20px 0 18px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.08), transparent);
+    }
+
+    .message-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(246, 228, 205, 0.6), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .message-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .message-text {
+      position: relative;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #3b3630;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .signature {
+      position: relative;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--accent);
+      font-style: italic;
+      text-align: right;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #e6d8c8;
+      aspect-ratio: 4 / 5;
+      transform-origin: center;
+      animation: floatIn 900ms ease-out forwards;
+      opacity: 0;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.05) contrast(1.02);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: auto 16px 14px 16px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(15, 10, 5, 0.55);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .photo-overlay span {
+      font-size: 11px;
+      color: #fdf7ee;
+    }
+
+    .heart {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .timestamp {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .bottom-note {
+      margin-top: 18px;
+      font-size: 11px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 800ms ease-out forwards;
+    }
+
+    .fade-in.delay-1 {
+      animation-delay: 200ms;
+    }
+
+    .fade-in.delay-2 {
+      animation-delay: 350ms;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="top-chip fade-in">
+      <span class="dot"></span>
+      <span>For you, on your birthday</span>
+    </div>
+
+    <section class="hero">
+      <!-- LEFT: TEXT -->
+      <div class="hero-text fade-in delay-1">
+        <h1>
+          Happy Birthday,
+          <span>my safe place.</span>
+        </h1>
+        <p class="hero-sub">
+          I didn’t know how to wrap my feelings in a gift box, so I kept them here instead — in words, in pictures, in the quiet moments you’ve changed forever.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="message-card">
+          <div class="message-label">a small note, from me to you</div>
+          <div class="message-text">
+You’re the calm in my loud days and the softest part of my hardest moments.
+
+I don’t say it perfectly every time, but I mean it every single time — I’m grateful that it’s you. In this life, in this timeline, with this version of me… it’s still you.
+
+Stay a little longer, okay?
+          </div>
+          <div class="signature">— from the one who chooses you, every day</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PHOTO -->
+      <div class="fade-in delay-2">
+        <div class="photo-card">
+          <img src="file:///storage/emulated/0/Birthdaywebsite/her-portrait.jpg" alt="Her photo" />
+
+          <div class="photo-overlay">
+            <span>you, exactly how my heart remembers you</span>
+            <div class="heart"></div>
+          </div>
+        </div>
+
+        <div class="bottom-note">
+          Scroll down for more memories, more us. (Coming soon…)
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
